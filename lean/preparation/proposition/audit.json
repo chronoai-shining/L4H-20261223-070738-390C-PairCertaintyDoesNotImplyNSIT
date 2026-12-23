@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With the witness, the pair table summed over the second outcome gives mass one to plus at time three, while the single-time law there gives plus mass zero and minus mass one, a difference of one at both third outcomes.",
+      "clause": "pairCertaintyDoesNotImplyNSIT",
+      "conclusion": "For some third outcome, the pair table for times two and three summed over the second outcome differs from the third single-time law, so the omission condition of Equation 3 for times two and three fails.",
+      "definitions": "A probability table is a nonnegative real function with total one over a finite type. A certain pair table takes only the values zero and one at each of its four entries, the condition of Equation 8 for one pair of settings.",
+      "dependencies": "Only Mathlib finite sums over the binary type, its square and cube, and real arithmetic are used. The file elaborates with Lean 4.35.0 and the pinned Mathlib without messages.",
+      "hypotheses": "Normalization of all seven tables, certainty of the three pair tables, and four induction equalities: the first-time law of the pairs starting at time one, the second-time law of the last pair, and the first two outcomes of the full protocol.",
+      "nonvacuity": "The witness proves the existential in Lean. Replacing the third law by a point mass at plus keeps every hypothesis and makes the omission equality hold, so the hypotheses do not force the conclusion and the last conjunct carries the content.",
+      "quantifiers": "A single existential over three single-time laws on the binary type, three pair tables on its square and one full table on its cube, followed by an existential over the third outcome. One fixed triple of settings suffices because the claim is a nonimplication.",
+      "scope_and_credit": "The clause is set in the general framework of Section II A, where measurements may disturb later statistics, and is false with ideal projective measurements at the first two times. It is credited to Carli, Melegari and Solinas, who assert it without a witness, consistent with the form other.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f4cd0e88ef06869dc1d88f8bd16cdcb8a7df34d4e6a7f7f40dc2acbf5327d18",
+  "repository": "lean4human/L4H-20261223-070738-390C-PairCertaintyDoesNotImplyNSIT",
+  "reviewer_operation": "site-review-elqIwtFRzT-Rpdqj1IzRNTLTjyIRl_bPQycPlGJpUWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The passage makes one claim: certainty of a measured outcome pair in the protocol with both measurements does not imply unchanged statistics when one measurement is omitted. The clause exhibits tables with all three pairs certain and every induction equality, where omitting the second measurement changes the third-outcome law, which establishes that nonimplication for the pair of times two and three.",
+  "source_digest": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de",
+  "target_id": "proposition"
+}

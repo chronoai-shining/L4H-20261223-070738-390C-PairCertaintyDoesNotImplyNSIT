@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the fact that an outcome pair has probability one in a protocol where both measurements are performed does not imply that the same statistics are obtained when one of the measurements is omitted.",
+      "id": "pairCertaintyDoesNotImplyNSIT",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (p1 p2 p3 : Bool → ℝ) (p12 p13 p23 : Bool × Bool → ℝ)\n    (P : Bool × Bool × Bool → ℝ),\n    probabilityTable p1 ∧ probabilityTable p2 ∧ probabilityTable p3 ∧\n    probabilityTable p12 ∧ probabilityTable p13 ∧ probabilityTable p23 ∧\n    probabilityTable P ∧\n    certainPair p12 ∧ certainPair p13 ∧ certainPair p23 ∧\n    (∀ a, (∑ b : Bool, p12 (a,b)) = p1 a) ∧\n    (∀ a, (∑ c : Bool, p13 (a,c)) = p1 a) ∧\n    (∀ b, (∑ c : Bool, p23 (b,c)) = p2 b) ∧\n    (∀ a b, (∑ c : Bool, P (a,b,c)) = p12 (a,b)) ∧\n    ∃ c : Bool, (∑ b : Bool, p23 (b,c)) ≠ p3 c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2ce7a3468dd3dfe39a58813d09f983b858b093f0",
+  "reading": {
+    "en": {
+      "contribution": "Independent Lean proof using explicit finite distributions.",
+      "credit": "Carli, Melegari and Solinas assert the operational nonimplication. The independent review pointed out that this particular claim requires its own disposition. Codex independently reconstructs and checks the normalized finite probability witness.",
+      "motivation": "This explicit operational nonimplication is asserted in the final paragraph of Section III.A. The witness has each pair concentrated on the positive-positive outcome, each of the first two single-time distributions concentrated on positive, and the last single-time distribution concentrated on negative. The three-time distribution concentrates on three positive outcomes. Induction holds, but the last pair gives a positive third outcome of probability one while the last singleton gives it probability zero. A deterministic instrument can realize the tables by preparing a negative binary state, outputting positive and resetting to positive at either of the first two measurements when performed, and reading the current state at the last measurement.",
+      "statement": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics.",
+      "title": "Perfectly predictable pairs can violate no-signaling-in-time"
+    },
+    "zh": {
+      "contribution": "对精确有限概率命题给出独立 Lean 证明。",
+      "credit": "保留原文与独立审查贡献的归属。",
+      "motivation": "原文明确区分固定测量协议的确定性与不同协议的边缘一致性。",
+      "statement": "存在满足归一性和归纳原则的二元单时刻、双时刻与三时刻分布，其中三个双时刻分布均完全可预测，然而省略第二次测量会改变第三时刻的结果统计。归纳原则约束每对的较早测量及三时刻协议的前两个结果。",
+      "title": "完全可预测的结果对仍可违背时间无信号条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-070738-390C-PairCertaintyDoesNotImplyNSIT",
+  "review_scope": {
+    "boundary_cases": "A deterministic protocol is permitted in the general operational model. The witness has probability zero and one only.",
+    "correspondence": {
+      "conclusion": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics.",
+      "correspondence": "This explicit operational nonimplication is asserted in the final paragraph of Section III.A. The witness has each pair concentrated on the positive-positive outcome, each of the first two single-time distributions concentrated on positive, and the last single-time distribution concentrated on negative. The three-time distribution concentrates on three positive outcomes. Induction holds, but the last pair gives a positive third outcome of probability one while the last singleton gives it probability zero. A deterministic instrument can realize the tables by preparing a negative binary state, outputting positive and resetting to positive at either of the first two measurements when performed, and reading the current state at the last measurement.",
+      "definitions": "The seven probability tables are normalized and nonnegative. The earlier marginal of each pair equals its corresponding single-time distribution, and the full table marginalized over the last outcome equals the first-pair table. Every entry of each pair table is zero or one. Measurements may disturb later statistics in the operational framework of Section II.A.",
+      "hypotheses": "The seven probability tables are normalized and nonnegative. The earlier marginal of each pair equals its corresponding single-time distribution, and the full table marginalized over the last outcome equals the first-pair table. Every entry of each pair table is zero or one. Measurements may disturb later statistics in the operational framework of Section II.A.",
+      "reviewer": "site-review-elqIwtFRzT-Rpdqj1IzRNTLTjyIRl_bPQycPlGJpUWo",
+      "scope": "Page 4, Section III.A, final paragraph before Section III.B",
+      "source_statement": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics."
+    },
+    "dependencies": "Elementary real probabilities and finite sums over Boolean outcomes.",
+    "domains": "The seven probability tables are normalized and nonnegative. The earlier marginal of each pair equals its corresponding single-time distribution, and the full table marginalized over the last outcome equals the first-pair table. Every entry of each pair table is zero or one. Measurements may disturb later statistics in the operational framework of Section II.A.",
+    "nonvacuity": "The explicit concentrated tables realize induction and violate the third-outcome equality.",
+    "preparer": "site-publication-2ce7a3468dd3dfe39a58813d09f983b858b093f0",
+    "reviewer": "site-review-elqIwtFRzT-Rpdqj1IzRNTLTjyIRl_bPQycPlGJpUWo",
+    "source_sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de",
+    "target_digest": "c77be1f146453791afeb152826e2687e448a6f2feac89305c4d7a5275b4a6f60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Carli",
+      "Dario Melegari",
+      "Paolo Solinas"
+    ],
+    "locator": "Page 4, Section III.A, final paragraph before Section III.B",
+    "path": "README.md",
+    "prior_credit": "Carli, Melegari and Solinas assert the operational nonimplication. The independent review pointed out that this particular claim requires its own disposition. Codex independently reconstructs and checks the normalized finite probability witness.",
+    "revision": "2ce7a3468dd3dfe39a58813d09f983b858b093f0",
+    "sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de"
+  },
+  "source_digest": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de",
+  "sources": {
+    "README.md": {
+      "sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef probabilityTable {Ω : Type} [Fintype Ω] (p : Ω → ℝ) : Prop :=\n  (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1\n\ndef certainPair (p : Bool × Bool → ℝ) : Prop :=\n  ∀ x, p x = 0 ∨ p x = 1\n\n/-- Certainty in all measured pairs is compatible with induction and a\nfailure of no-signaling-in-time for an omitted earlier measurement. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (p1 p2 p3 : Bool → ℝ) (p12 p13 p23 : Bool × Bool → ℝ)\n    (P : Bool × Bool × Bool → ℝ),\n    probabilityTable p1 ∧ probabilityTable p2 ∧ probabilityTable p3 ∧\n    probabilityTable p12 ∧ probabilityTable p13 ∧ probabilityTable p23 ∧\n    probabilityTable P ∧\n    certainPair p12 ∧ certainPair p13 ∧ certainPair p23 ∧\n    (∀ a, (∑ b : Bool, p12 (a,b)) = p1 a) ∧\n    (∀ a, (∑ c : Bool, p13 (a,c)) = p1 a) ∧\n    (∀ b, (∑ c : Bool, p23 (b,c)) = p2 b) ∧\n    (∀ a b, (∑ c : Bool, P (a,b,c)) = p12 (a,b)) ∧\n    ∃ c : Bool, (∑ b : Bool, p23 (b,c)) ≠ p3 c\n",
+    "state": "preparing",
+    "target_digest": "c77be1f146453791afeb152826e2687e448a6f2feac89305c4d7a5275b4a6f60"
+  },
+  "target_id": "proposition"
+}
