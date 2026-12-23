@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-070738-390C-PairCertaintyDoesNotImplyNSIT",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "c77be1f146453791afeb152826e2687e448a6f2feac89305c4d7a5275b4a6f60",
+      "source": {
+        "revision": "2ce7a3468dd3dfe39a58813d09f983b858b093f0",
+        "path": "README.md",
+        "sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de",
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 4, Section III.A, final paragraph before Section III.B",
+        "prior_credit": "Carli, Melegari and Solinas assert the operational nonimplication. The independent review pointed out that this particular claim requires its own disposition. Codex independently reconstructs and checks the normalized finite probability witness."
+      },
+      "reading": {
+        "en": {
+          "statement": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics.",
+          "title": "Perfectly predictable pairs can violate no-signaling-in-time",
+          "value": "This explicit operational nonimplication is asserted in the final paragraph of Section III.A. The witness has each pair concentrated on the positive-positive outcome, each of the first two single-time distributions concentrated on positive, and the last single-time distribution concentrated on negative. The three-time distribution concentrates on three positive outcomes. Induction holds, but the last pair gives a positive third outcome of probability one while the last singleton gives it probability zero. A deterministic instrument can realize the tables by preparing a negative binary state, outputting positive and resetting to positive at either of the first two measurements when performed, and reading the current state at the last measurement."
+        },
+        "zh": {
+          "statement": "存在满足归一性和归纳原则的二元单时刻、双时刻与三时刻分布，其中三个双时刻分布均完全可预测，然而省略第二次测量会改变第三时刻的结果统计。归纳原则约束每对的较早测量及三时刻协议的前两个结果。",
+          "title": "完全可预测的结果对仍可违背时间无信号条件",
+          "value": "独立核验原文给出的操作性非蕴含结论，并构造确定性概率表。"
+        }
+      }
+    }
+  }
 }
