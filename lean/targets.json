@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c77be1f146453791afeb152826e2687e448a6f2feac89305c4d7a5275b4a6f60",
-      "source": {
-        "revision": "2ce7a3468dd3dfe39a58813d09f983b858b093f0",
-        "path": "README.md",
-        "sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de",
-        "authors": [
-          "Francesco Carli",
-          "Dario Melegari",
-          "Paolo Solinas"
-        ],
-        "locator": "Page 4, Section III.A, final paragraph before Section III.B",
-        "prior_credit": "Carli, Melegari and Solinas assert the operational nonimplication. The independent review pointed out that this particular claim requires its own disposition. Codex independently reconstructs and checks the normalized finite probability witness."
-      },
       "reading": {
         "en": {
           "statement": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics.",
@@ -37,7 +23,45 @@
           "title": "完全可预测的结果对仍可违背时间无信号条件",
           "value": "独立核验原文给出的操作性非蕴含结论，并构造确定性概率表。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A deterministic protocol is permitted in the general operational model. The witness has probability zero and one only.",
+        "correspondence": {
+          "conclusion": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics.",
+          "correspondence": "This explicit operational nonimplication is asserted in the final paragraph of Section III.A. The witness has each pair concentrated on the positive-positive outcome, each of the first two single-time distributions concentrated on positive, and the last single-time distribution concentrated on negative. The three-time distribution concentrates on three positive outcomes. Induction holds, but the last pair gives a positive third outcome of probability one while the last singleton gives it probability zero. A deterministic instrument can realize the tables by preparing a negative binary state, outputting positive and resetting to positive at either of the first two measurements when performed, and reading the current state at the last measurement.",
+          "definitions": "The seven probability tables are normalized and nonnegative. The earlier marginal of each pair equals its corresponding single-time distribution, and the full table marginalized over the last outcome equals the first-pair table. Every entry of each pair table is zero or one. Measurements may disturb later statistics in the operational framework of Section II.A.",
+          "hypotheses": "The seven probability tables are normalized and nonnegative. The earlier marginal of each pair equals its corresponding single-time distribution, and the full table marginalized over the last outcome equals the first-pair table. Every entry of each pair table is zero or one. Measurements may disturb later statistics in the operational framework of Section II.A.",
+          "reviewer": "site-review-elqIwtFRzT-Rpdqj1IzRNTLTjyIRl_bPQycPlGJpUWo",
+          "scope": "Page 4, Section III.A, final paragraph before Section III.B",
+          "source_statement": "There exist normalized binary single-, two- and three-time distributions satisfying induction for each earlier measurement and the first two outcomes of the three-time protocol, with all three pair distributions perfectly predictable, for which omitting the second measurement changes the third-outcome statistics."
+        },
+        "dependencies": "Elementary real probabilities and finite sums over Boolean outcomes.",
+        "domains": "The seven probability tables are normalized and nonnegative. The earlier marginal of each pair equals its corresponding single-time distribution, and the full table marginalized over the last outcome equals the first-pair table. Every entry of each pair table is zero or one. Measurements may disturb later statistics in the operational framework of Section II.A.",
+        "evidence": {
+          "audit_sha256": "ecdc1a39b79276cd39c4a36e973454a2e3908c943cb1ba2517335524d34a5015",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f4cd0e88ef06869dc1d88f8bd16cdcb8a7df34d4e6a7f7f40dc2acbf5327d18"
+        },
+        "nonvacuity": "The explicit concentrated tables realize induction and violate the third-outcome equality.",
+        "preparer": "site-publication-2ce7a3468dd3dfe39a58813d09f983b858b093f0",
+        "reviewer": "site-review-elqIwtFRzT-Rpdqj1IzRNTLTjyIRl_bPQycPlGJpUWo",
+        "source_sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de",
+        "target_digest": "c77be1f146453791afeb152826e2687e448a6f2feac89305c4d7a5275b4a6f60"
+      },
+      "source": {
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 4, Section III.A, final paragraph before Section III.B",
+        "path": "README.md",
+        "prior_credit": "Carli, Melegari and Solinas assert the operational nonimplication. The independent review pointed out that this particular claim requires its own disposition. Codex independently reconstructs and checks the normalized finite probability witness.",
+        "revision": "2ce7a3468dd3dfe39a58813d09f983b858b093f0",
+        "sha256": "0319dc2d97a7abd5228908a3655752d486343b7c6530d7d56f3333a7663118de"
+      },
+      "state": "ready",
+      "target_digest": "c77be1f146453791afeb152826e2687e448a6f2feac89305c4d7a5275b4a6f60"
     }
   }
 }
